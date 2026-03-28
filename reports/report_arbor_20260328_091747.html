@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Benchmark Report — arbor</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #161a22;
+    --border: #252b38;
+    --accent: #00e5ff;
+    --warn: #ffb300;
+    --danger: #ff3d57;
+    --ok: #00e676;
+    --text: #e0e6f0;
+    --muted: #6b7794;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 40px;
+    min-height: 100vh;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--accent);
+  }
+  header p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .card .label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .card .value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .card .sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .banner {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+  .banner.regression { background: rgba(255,61,87,0.12); border: 1px solid var(--danger); color: var(--danger); }
+  .banner.ok { background: rgba(0,230,118,0.08); border: 1px solid var(--ok); color: var(--ok); }
+
+  h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+    margin-bottom: 32px;
+  }
+  th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 400;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  footer {
+    margin-top: 48px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ Benchmark Report</h1>
+  <p>Simulator: ARBOR &nbsp;|&nbsp; Size: small &nbsp;|&nbsp; Runs: 3 &nbsp;|&nbsp; Generated: 2026-03-28 09:17:47</p>
+</header>
+
+
+
+<div class="grid">
+  <div class="card">
+    <div class="label">Avg Time</div>
+    <div class="value">0.1680s</div>
+    <div class="sub">over 3 runs</div>
+  </div>
+  <div class="card">
+    <div class="label">Memory</div>
+    <div class="value">0.01 MB</div>
+    <div class="sub">avg delta</div>
+  </div>
+  <div class="card">
+    <div class="label">Min / Max</div>
+    <div class="value">0.1611s</div>
+    <div class="sub">max: 0.1745s</div>
+  </div>
+  <div class="card">
+    <div class="label">vs Last Run</div>
+    <div class="value" style="color: var(--warn)">—</div>
+    <div class="sub">First Run</div>
+  </div>
+</div>
+
+<h2>Individual Runs</h2>
+<table>
+  <thead><tr><th>Run</th><th>Time</th></tr></thead>
+  <tbody><tr><td>Run 1</td><td>0.1745s</td></tr><tr><td>Run 2</td><td>0.1611s</td></tr><tr><td>Run 3</td><td>0.1686s</td></tr></tbody>
+</table>
+
+<h2>Run History — ARBOR</h2>
+<table>
+  <thead><tr><th>Timestamp</th><th>Size</th><th>Avg Time</th></tr></thead>
+  <tbody><tr><td>2026-03-28T09:17:47</td><td>small</td><td>0.1680s</td></tr></tbody>
+</table>
+
+<footer>ESD Benchmark Pipeline Demo &nbsp;|&nbsp; EBRAINS GSoC 2026</footer>
+</body>
+</html>

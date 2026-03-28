@@ -1,0 +1,47 @@
+[
+    {
+        "simulator": "nest",
+        "task": "network_sim",
+        "size": "medium",
+        "time": 0.9469601666787639,
+        "memory_mb": -0.20703125,
+        "runs": 3,
+        "timestamp": "2026-03-28T09:13:45.016402"
+    },
+    {
+        "simulator": "nest",
+        "task": "network_sim",
+        "size": "medium",
+        "time": 1.0248881000637386,
+        "memory_mb": 0.036458333333333336,
+        "runs": 3,
+        "timestamp": "2026-03-28T09:15:12.212480"
+    },
+    {
+        "simulator": "nest",
+        "task": "network_sim",
+        "size": "medium",
+        "time": 0.7507150333064297,
+        "memory_mb": 0.036458333333333336,
+        "runs": 3,
+        "timestamp": "2026-03-28T09:15:53.517705"
+    },
+    {
+        "simulator": "neuron",
+        "task": "matrix",
+        "size": "medium",
+        "time": 0.06892503332346678,
+        "memory_mb": 0.375,
+        "runs": 3,
+        "timestamp": "2026-03-28T09:17:34.732221"
+    },
+    {
+        "simulator": "arbor",
+        "task": "network_sim",
+        "size": "small",
+        "time": 0.1680350333529835,
+        "memory_mb": 0.006510416666666667,
+        "runs": 3,
+        "timestamp": "2026-03-28T09:17:47.451357"
+    }
+]

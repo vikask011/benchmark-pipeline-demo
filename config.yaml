@@ -1,0 +1,20 @@
+simulator: nest
+model_size: medium
+runs: 3
+regression_threshold: 10.0  # percent — warn if slower than this
+
+simulators:
+  nest:
+    description: "Large-scale spiking neural network"
+    tasks: [network_sim, sort, sleep]
+  neuron:
+    description: "Single-cell and network simulations"
+    tasks: [matrix, sort, sleep]
+  arbor:
+    description: "HPC-focused multi-compartment simulator"
+    tasks: [matrix, network_sim, sleep]
+
+hardware:
+  target: cpu
+  mpi_procs: 1
+  gpu: false
