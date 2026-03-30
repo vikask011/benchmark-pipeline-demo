@@ -43,5 +43,33 @@
         "memory_mb": 0.006510416666666667,
         "runs": 3,
         "timestamp": "2026-03-28T09:17:47.451357"
+    },
+    {
+        "simulator": "nest",
+        "task": "network_sim",
+        "size": "medium",
+        "time": 13.344076233333908,
+        "memory_mb": 0.13536834716796875,
+        "runs": 3,
+        "hardware": {
+            "target": "cpu",
+            "mpi_procs": 1,
+            "gpu": false
+        },
+        "timestamp": "2026-03-30T15:04:27.484612"
+    },
+    {
+        "simulator": "nest",
+        "task": "network_sim",
+        "size": "medium",
+        "time": 4.975918600025277,
+        "memory_mb": 0.03392791748046875,
+        "runs": 3,
+        "hardware": {
+            "target": "cpu",
+            "mpi_procs": 1,
+            "gpu": false
+        },
+        "timestamp": "2026-03-30T15:05:44.804366"
     }
 ]

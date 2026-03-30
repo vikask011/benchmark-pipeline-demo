@@ -26,6 +26,12 @@ size       = args.size      or config.get("model_size", "medium")
 runs       = args.runs      or config.get("runs", 3)
 threshold  = config.get("regression_threshold", 10.0)
 
+# Read hardware config — stored in results for traceability
+hw_config  = config.get("hardware", {})
+hw_target  = hw_config.get("target", "cpu")
+hw_mpi     = hw_config.get("mpi_procs", 1)
+hw_gpu     = hw_config.get("gpu", False)
+
 # Pick default task for simulator if not specified
 if args.task:
     task = args.task
@@ -35,18 +41,25 @@ else:
 
 # ── Run benchmark ─────────────────────────────────────────────────────────────
 print(f"\n🔬 Running [{simulator.upper()}] — task: {task}, size: {size}, runs: {runs}")
+print(f"   Hardware: target={hw_target}, mpi_procs={hw_mpi}, gpu={hw_gpu}")
 print("─" * 50)
 
 metrics = execute(task, size, runs=runs)
 
-# ── Compare ───────────────────────────────────────────────────────────────────
-results = load_results()
-prev_key = f"{simulator}:{task}"
-prev_time = results.get(prev_key)
+# ── Compare — rolling average of last 5 runs as baseline ─────────────────────
+history = load_history()
+prev_runs = [
+    h["time"] for h in history
+    if h.get("simulator") == simulator
+    and h.get("task") == task
+    and h.get("size") == size
+][-5:]  # last 5 matching runs
 
-status, diff, is_regression = compare(prev_time, metrics["time"], threshold=threshold)
+status, diff, is_regression = compare(prev_runs if prev_runs else None, metrics["time"], threshold=threshold)
 
 # ── Save ──────────────────────────────────────────────────────────────────────
+results = load_results()
+prev_key = f"{simulator}:{task}:{size}"
 results[prev_key] = metrics["time"]
 save_results(results)
 
@@ -57,6 +70,11 @@ append_history({
     "time": metrics["time"],
     "memory_mb": metrics["memory_mb"],
     "runs": runs,
+    "hardware": {
+        "target": hw_target,
+        "mpi_procs": hw_mpi,
+        "gpu": hw_gpu,
+    },
 })
 
 # ── Output ────────────────────────────────────────────────────────────────────
@@ -66,10 +84,12 @@ print(f"{'='*50}")
 print(f"  Task       : {task}")
 print(f"  Size       : {size}")
 print(f"  Runs       : {runs}")
+print(f"  Hardware   : {hw_target} | MPI={hw_mpi} | GPU={hw_gpu}")
 print(f"  Avg Time   : {metrics['time']:.4f} sec")
 print(f"  Min / Max  : {metrics['min_time']:.4f}s / {metrics['max_time']:.4f}s")
 print(f"  Memory     : {metrics['memory_mb']:.2f} MB")
-print(f"  vs Last    : {diff:+.2f}%  {status}")
+baseline_label = f"avg of last {len(prev_runs)} runs" if prev_runs else "no history"
+print(f"  vs Baseline: {diff:+.2f}%  {status}  ({baseline_label})")
 
 if is_regression:
     print(f"\n  ⚠️  REGRESSION: exceeded {threshold}% threshold!")
@@ -78,7 +98,6 @@ print(f"{'='*50}\n")
 
 # ── HTML Report ───────────────────────────────────────────────────────────────
 if args.report:
-    history = load_history()
     report_path = generate_html_report(
         metrics, status, diff, simulator, size, runs, history
     )

@@ -2,5 +2,6 @@
     "dummy_sort": 0.0835115909576416,
     "nest:network_sim": 0.7507150333064297,
     "neuron:matrix": 0.06892503332346678,
-    "arbor:network_sim": 0.1680350333529835
+    "arbor:network_sim": 0.1680350333529835,
+    "nest:network_sim:medium": 4.975918600025277
 }

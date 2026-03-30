@@ -1,7 +1,7 @@
 simulator: nest
 model_size: medium
 runs: 3
-regression_threshold: 10.0  # percent — warn if slower than this
+regression_threshold: 30.0  # percent — warn if slower than this (use 10.0 on stable HPC)
 
 simulators:
   nest:

@@ -1,23 +1,21 @@
 import time
-import psutil
+import tracemalloc
 from tasks import run_task
 
 
 def execute_once(task, size):
-    process = psutil.Process()
-    mem_before = process.memory_info().rss
+    tracemalloc.start()
 
     start = time.perf_counter()
     run_task(task, size)
     elapsed = time.perf_counter() - start
 
-    mem_after = process.memory_info().rss
-
-    mem_delta = (mem_after - mem_before) / (1024 * 1024)
+    current, peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
 
     return {
         "time": elapsed,
-        "memory_mb": max(0.0, mem_delta),  # clamp — negative delta is a GC artifact on Windows
+        "memory_mb": peak / (1024 * 1024),  
     }
 
 
